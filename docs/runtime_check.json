@@ -1,0 +1,43 @@
+{
+  "ready": false,
+  "checks": {
+    "java": {
+      "path": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.12.101-hotspot\\bin\\java.EXE",
+      "version": "openjdk version \"21.0.12.1\" 2026-08-18 LTS\nOpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)",
+      "ok": false
+    },
+    "javac": {
+      "path": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.12.101-hotspot\\bin\\javac.EXE",
+      "version": "javac 21.0.12.1",
+      "ok": false
+    },
+    "minerl": {
+      "version": null,
+      "expected": "0.4.4",
+      "ok": false
+    },
+    "gym": {
+      "version": null,
+      "expected": "0.19.0",
+      "ok": false
+    },
+    "numpy": {
+      "version": "2.5.3",
+      "expected": "1.23.5",
+      "ok": false
+    },
+    "python": {
+      "version": "3.13.15",
+      "ok": false
+    },
+    "platform": {
+      "name": "Windows",
+      "ok": false
+    },
+    "xvfb-run": {
+      "path": null,
+      "ok": false
+    }
+  },
+  "note": "Version checks only; run smoke to verify Minecraft actually works."
+}

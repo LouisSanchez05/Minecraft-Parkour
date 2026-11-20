@@ -1,0 +1,6 @@
+# Python 3.8 only. Install packaging tools first; see scripts/setup_ubuntu.sh.
+numpy==1.23.5
+gym==0.19.0
+opencv-python==4.8.1.78
+minerl==0.4.4
+
