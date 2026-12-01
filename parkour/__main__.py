@@ -16,24 +16,35 @@ from parkour.core import Course, scripted_action
 
 FIELDS = ["seed", "policy", "episode", "success", "fell", "timed_out",
           "termination_reason", "simulator_steps", "simulation_seconds",
-          "wall_seconds", "furthest_checkpoint", "episode_return"]
+          "wall_seconds", "furthest_checkpoint", "episode_return",
+          "reset_wall_seconds", "error"]
 
 
 def fingerprint():
     digest = hashlib.sha256()
-    for name in ("core.py", "spec.py", "env.py", "__main__.py"):
+    for name in ("core.py", "spec.py", "env.py", "__main__.py", "training.py"):
         digest.update(Path(__file__).with_name(name).read_bytes())
     return digest.hexdigest()
 
 
 def metadata(path, args):
     import platform
-    from importlib.metadata import version
+    from importlib.metadata import version, PackageNotFoundError
+    packages = {}
+    for name in ("minerl", "gym", "numpy", "torch", "stable-baselines3"):
+        try:
+            packages[name] = version(name)
+        except PackageNotFoundError:
+            packages[name] = None
+    model_path = getattr(args, 'model', None)
+    model_sha = hashlib.sha256(Path(model_path).read_bytes()).hexdigest() if model_path else None
     path.write_text(json.dumps({
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "command": vars(args), "course": asdict(Course()),
         "code_sha256": fingerprint(), "python": platform.python_version(),
-        "packages": {name: version(name) for name in ("minerl", "gym", "numpy")},
+        "packages": packages, "model_sha256": model_sha,
+        "acceptance": json.loads(Path('outputs/acceptance.json').read_text())
+            if Path('outputs/acceptance.json').exists() else None,
     }, indent=2), encoding="utf-8")
 
 
@@ -44,16 +55,24 @@ def require_acceptance():
     report = json.loads(path.read_text(encoding="utf-8"))
     if not report.get("passed") or report.get("code_sha256") != fingerprint():
         raise RuntimeError("Live acceptance failed or code changed; rerun smoke")
+    checks = report.get('checks', {})
+    if (checks.get('resets', 0) < 20 or checks.get('scripted_successes') != 3
+            or not all(checks.get(key) is True for key in
+                       ('same_spawn', 'forward', 'jump', 'fall_and_reset', 'timeout'))):
+        raise RuntimeError('Live acceptance lacks required checks; rerun smoke')
 
 
 def smoke(args):
+    if args.resets < 20:
+        raise ValueError('Live acceptance requires at least 20 resets')
     from PIL import Image
     from parkour.env import ParkourEnv
 
     directory = Path("outputs/smoke")
     directory.mkdir(parents=True, exist_ok=True)
     report_path = Path("outputs/acceptance.json")
-    report = {"passed": False, "code_sha256": fingerprint(), "checks": {}}
+    report = {"passed": False, "code_sha256": fingerprint(), "checks": {},
+              "created_utc": datetime.now(timezone.utc).isoformat()}
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     env = None
     try:
@@ -117,7 +136,7 @@ def smoke(args):
             _, _, done, info = env.step(0)
             if done:
                 break
-        if not info["timed_out"]:
+        if not info["timed_out"] or info['simulator_steps'] != env.course.max_steps:
             raise RuntimeError("Idle episode did not time out: {}".format(info))
         report["checks"]["timeout"] = True
         report["passed"] = True
@@ -125,17 +144,19 @@ def smoke(args):
         report["error"] = str(error)
         raise
     finally:
-        if env is not None:
-            try:
+        try:
+            if env is not None:
                 if env.last_raw is not None and "pov" in env.last_raw:
                     Image.fromarray(env.last_raw["pov"]).save(str(directory / "last_frame.png"))
-            finally:
+        finally:
+            report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+            print(json.dumps(report, indent=2))
+            if env is not None:
                 env.close()
-        report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
-        print(json.dumps(report, indent=2))
 
 
 def evaluate(args):
+    require_acceptance()
     from parkour.env import ParkourEnv
     model = None
     if args.policy == "ppo":
@@ -145,39 +166,59 @@ def evaluate(args):
         model = PPO.load(args.model)
     destination = Path(args.output)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    if destination.exists():
+    if destination.exists() or destination.with_suffix('.metadata.json').exists():
         raise FileExistsError("Choose a fresh --output; refusing to overwrite " + str(destination))
-    env = ParkourEnv()
+    env = None
     rng = random.Random(args.seed)
     try:
-        env.seed(args.seed)
         metadata(destination.with_suffix(".metadata.json"), args)
         with destination.open("x", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=FIELDS)
             writer.writeheader()
             for attempt in range(args.episodes):
-                observation = env.reset()
-                started = time.monotonic()
-                while True:
-                    if args.policy == "random":
-                        action = rng.randrange(6)
-                    elif args.policy == "scripted":
-                        action = scripted_action(env.episode)
-                    else:
-                        action, _ = model.predict(observation, deterministic=True)
-                        action = int(action)
-                    observation, _, done, info = env.step(action)
-                    if done:
-                        break
+                reset_started = time.monotonic()
+                started = None
+                reset_seconds = None
+                try:
+                    if env is None:
+                        env = ParkourEnv()
+                        env.seed(args.seed)
+                    observation = env.reset()
+                    reset_seconds = time.monotonic() - reset_started
+                    started = time.monotonic()
+                    while True:
+                        if args.policy == "random":
+                            action = rng.randrange(6)
+                        elif args.policy == "scripted":
+                            action = scripted_action(env.episode)
+                        else:
+                            action, _ = model.predict(observation, deterministic=True)
+                            action = int(action)
+                        observation, _, done, info = env.step(action)
+                        if done:
+                            break
+                except Exception as error:
+                    steps = env.episode.steps if env is not None and started is not None else 0
+                    writer.writerow(dict(seed=args.seed, policy=args.policy, episode=attempt,
+                        success=False, fell=False, timed_out=False,
+                        termination_reason='backend_error', simulator_steps=steps,
+                        simulation_seconds=steps / 20,
+                        wall_seconds=time.monotonic() - started if started is not None else 0,
+                        reset_wall_seconds=reset_seconds if reset_seconds is not None
+                            else time.monotonic() - reset_started, error=repr(error)))
+                    handle.flush()
+                    raise  # Keep the failed attempt; do not reuse a broken backend.
                 row = {key: info[key] for key in FIELDS if key in info}
                 row.update(seed=args.seed, policy=args.policy, episode=attempt,
                            simulation_seconds=info["simulator_steps"] / 20,
-                           wall_seconds=time.monotonic() - started)
+                           wall_seconds=time.monotonic() - started,
+                           reset_wall_seconds=reset_seconds, error='')
                 writer.writerow(row)
                 handle.flush()
                 print("Attempt {}: {}".format(attempt, info["termination_reason"]))
     finally:
-        env.close()
+        if env is not None:
+            env.close()
     summarize(destination)
 
 
@@ -194,34 +235,29 @@ def summarize(path):
         "timeouts": sum(row["timed_out"] == "True" for row in rows),
         "backend_terminations": sum(row["termination_reason"] == "backend_terminated"
                                     for row in rows),
+        "backend_errors": sum(row['termination_reason'] == 'backend_error' for row in rows),
         "mean_success_simulation_seconds": statistics.mean(
             float(row["simulation_seconds"]) for row in successes) if successes else None,
     }
+    meta_path = Path(path).with_suffix('.metadata.json')
+    if meta_path.exists():
+        requested = json.loads(meta_path.read_text())['command']['episodes']
+        result.update(requested_attempts=requested, unrecorded_attempts=requested - len(rows))
+    if all(row.get('reset_wall_seconds') for row in rows):
+        step_wall = sum(float(row['wall_seconds']) for row in rows)
+        reset_wall = sum(float(row['reset_wall_seconds']) for row in rows)
+        steps = sum(int(row['simulator_steps']) for row in rows)
+        result.update(mean_reset_wall_seconds=reset_wall / len(rows),
+                      action_steps_per_wall_second=steps / step_wall if step_wall else None,
+                      steps_per_wall_second_including_resets=steps / (step_wall + reset_wall)
+                          if step_wall + reset_wall else None)
     print(json.dumps(result, indent=2))
     return result
 
 
 def train(args):
-    require_acceptance()
-    from stable_baselines3 import PPO
-    from stable_baselines3.common.env_checker import check_env
-    from stable_baselines3.common.monitor import Monitor
-    from parkour.env import ParkourEnv
-    destination = Path(args.output)
-    destination.mkdir(parents=True, exist_ok=False)
-    env = ParkourEnv()
-    try:
-        env.seed(args.seed)
-        check_env(env, warn=True)
-        metadata(destination / "metadata.json", args)
-        monitored = Monitor(env, str(destination / "training"),
-                            info_keywords=("success", "termination_reason"))
-        model = PPO("MlpPolicy", monitored, seed=args.seed, device="cpu", verbose=1,
-                    n_steps=1024, batch_size=64, learning_rate=3e-4)
-        model.learn(total_timesteps=args.steps)
-        model.save(str(destination / "model"))
-    finally:
-        env.close()
+    from parkour.training import run
+    run(args)
 
 
 def positive_int(value):
@@ -246,7 +282,8 @@ def main():
     evaluation.add_argument("--output", required=True)
     training = commands.add_parser("train")
     training.add_argument("--seed", type=int, default=0)
-    training.add_argument("--steps", type=positive_int, default=100000)
+    training.add_argument("--steps", type=positive_int, default=4096)
+    training.add_argument("--config", default='configs/ppo.json')
     training.add_argument("--output", required=True)
     summary = commands.add_parser("summarize")
     summary.add_argument("csv")

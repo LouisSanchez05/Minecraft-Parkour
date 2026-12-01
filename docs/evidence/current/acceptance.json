@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "code_sha256": "6c56b41fadb561077dee3617fa71efaea10a6a5e708b33ed79023fcd569efe3c",
+  "checks": {
+    "resets": 20,
+    "same_spawn": true,
+    "forward": true,
+    "jump": true,
+    "fall_and_reset": true,
+    "scripted_successes": 3,
+    "timeout": true
+  },
+  "created_utc": "2026-12-01T01:16:59.215430+00:00"
+}

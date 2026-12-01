@@ -1,0 +1,19 @@
+/home/jordie/miniforge3/envs/minecraft-parkour/lib/python3.8/site-packages/gym/logger.py:34: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize("%s: %s" % ("WARN", msg % args), "yellow"))
+/home/jordie/miniforge3/envs/minecraft-parkour/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+/home/jordie/miniforge3/envs/minecraft-parkour/lib/python3.8/site-packages/gym/logger.py:34: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize("%s: %s" % ("WARN", msg % args), "yellow"))
+{
+  "passed": true,
+  "code_sha256": "799b893fb96615b87718f2d4fcde301fd22aa4057988271c8f6b852ccc10a606",
+  "checks": {
+    "resets": 20,
+    "same_spawn": true,
+    "forward": true,
+    "jump": true,
+    "fall_and_reset": true,
+    "scripted_successes": 3,
+    "timeout": true
+  }
+}

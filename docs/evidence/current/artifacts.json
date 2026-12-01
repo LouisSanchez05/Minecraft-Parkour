@@ -1,0 +1,31 @@
+{
+  "code_sha256": "6c56b41fadb561077dee3617fa71efaea10a6a5e708b33ed79023fcd569efe3c",
+  "models": [
+    {
+      "path": "outputs/ppo_pilot_s0/checkpoint_00001024.zip",
+      "bytes": 59909,
+      "sha256": "caeeaf9fab88db47518fda37eaac85b5b11f58fc41fcc8fa9d7104927aeb5687"
+    },
+    {
+      "path": "outputs/ppo_pilot_s0/checkpoint_00002048.zip",
+      "bytes": 150359,
+      "sha256": "78d5a5e383e92747f97d3687a65fdedb109c5f25a9ac845d2fdc5c5009b2d8ad"
+    },
+    {
+      "path": "outputs/ppo_pilot_s0/checkpoint_00003072.zip",
+      "bytes": 150874,
+      "sha256": "f28281759072064de1ff22beeb6e1429fdeeab322cc5852958af8dd9141ccada"
+    },
+    {
+      "path": "outputs/ppo_pilot_s0/checkpoint_00004096.zip",
+      "bytes": 151451,
+      "sha256": "2a877d23552d27d0c95425c47c6d4e75622ff910720641e95dc5af27d4838422"
+    },
+    {
+      "path": "outputs/ppo_pilot_s0/model.zip",
+      "bytes": 151450,
+      "sha256": "870ebf32d5f4a37497cee35dab4627a5c00300c96fd11bb867fd685e626ead60"
+    }
+  ],
+  "external_download_url": null
+}

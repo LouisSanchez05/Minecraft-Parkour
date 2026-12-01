@@ -1,64 +1,43 @@
-# Setup status — November 11, 2026
+# Status — November 30, 2026
 
-## Installation progress reported from Ubuntu
+The November 11 status was stale. Ubuntu and the recovered MineRL runtime are
+installed. Historical acceptance/baselines from November 12 are preserved under
+`evidence/historical`, without changing fingerprints or denominators.
 
-- Ubuntu 22.04 was installed and its Linux user was created.
-- System package setup and Miniforge bootstrap progressed to Python 3.8 builds.
-- Fixed a Miniforge checksum 404 by pinning versioned installer/checksum assets.
-- Gym and getch wheels built. MineRL failed at Gradle dependency resolution for
-  `com.github.SpongePowered:MixinGradle:dcfaf61`.
-- Added `scripts/recover_minerl_build.sh` to build the same upstream plugin
-  revision locally and retry MineRL v0.4.4 with local Maven enabled. Bash syntax
-  validation passed; the recovery build has not been executed in Ubuntu.
-- Minecraft launch, course completion, live acceptance and training remain
-  unverified. The original machine inventory below predates this progress.
+| Component | Inspected version |
+| --- | --- |
+| OS | Ubuntu 22.04 under WSL |
+| Python / Java | 3.8.20 / OpenJDK 1.8.0_512 |
+| MineRL / Minecraft | 0.4.4 / 1.11.2 (Forge 13.20.1.2588) |
+| Gym / NumPy | 0.19.0 / 1.23.5 |
+| PyTorch / SB3 | 1.13.1+cpu / 1.2.0 |
+| Graphics | Xvfb and Mesa software rendering |
 
-## Completed in this workspace
+Doctor ran on Windows (not ready) and Ubuntu (ready). The Linux report is
+`evidence/current/doctor.json`. Pinned CPU training packages installed and
+`pip check` passed. Version checks alone do not establish a working simulator.
 
-- Prepared Windows prerequisite and Ubuntu installation scripts.
-- Implemented a three-platform MineRL mission and a six-action Gym adapter.
-- Implemented ordered, one-time landing rewards and explicit success/fall/timeout
-  outcomes, reset validation, and state observations.
-- Added live acceptance checks, random/scripted baselines, PPO entry point,
-  evaluation CSVs, source/configuration metadata and summaries.
-- Documented install, team handoff, and a three-training-seed evaluation protocol.
+Logic tests cover ordered one-time rewards, surface landing, termination,
+feature resets and key release. Fake-backend adapter tests cover spawn/camera
+rejection and wrapper behavior, without simulating physics. The mission XML
+test checks timer ownership. The current transcript is `evidence/current/tests.txt`.
 
-## Executed verification
+Fresh live acceptance passed: 20 consistent resets, movement, jumping,
+fall/reset, three scripted completions and timeout at exactly 600 actions.
+`evidence/current/acceptance.json` records the source fingerprint. Training
+requires every mandatory check and matching core/spec/env/CLI/training source.
+Edits to those files require fresh smoke. Docs/tests/scripts do not change that
+fingerprint. [EXPERIMENTS.md](EXPERIMENTS.md) records actual baseline/PPO outcomes;
+scripted success alone does not establish learned performance.
 
-`python -m unittest discover -s tests -v`: 20 tests discovered; **16 passed,
-4 skipped** because legacy Gym is absent. Passing tests cover episode rules,
-reward revisiting, ordered checkpoints, reset state, action release, geometry,
-termination reasons and successful-attempt timing. They do not emulate Minecraft
-physics. The skipped tests exercise the adapter with a fake backend.
+The local October 22 proposal was inspected. Camera rotation, varying movement
+acceleration, slime/lava and possible larger courses are not implemented. The
+task uses fixed yaw, six discrete actions and state features rather than pixels.
+PPO uses an existing library. Current roles supersede the proposal: Louis
+coding/setup; Joshua and Lawson paper/presentation.
 
-`python -m compileall -q parkour tests`: passed.
-
-`python -m parkour --help`: passed.
-
-Git Bash `bash -n scripts/setup_ubuntu.sh` and PowerShell AST parsing of
-`scripts/setup_windows.ps1`: passed syntax checks only; installation not executed.
-
-`python -m parkour doctor`: correctly returned exit code 1 and `ready: false`.
-The detailed report is `docs/runtime_check.json`.
-
-## External blockers
-
-The machine has Python 3.13.15, Java/Javac 21.0.12.1, and NumPy 2.5.3.
-MineRL, Gym, Conda and an installed WSL distribution are absent. The current
-session cannot perform administrator installation or reboot Windows, and shell
-network requests fail with Windows socket permission error 10013. No elevated
-approval request was made and no system installation was attempted.
-
-**Minecraft launch, graphics, generated mission, scripted completion, package
-installation, shell installer execution and PPO training remain unverified.**
-The setup scripts still depend on availability of legacy external package and
-Gradle repositories. Do not report this project as an installed working MineRL
-environment until the live acceptance command passes.
-
-## Next action
-
-The machine owner must run `wsl --install -d Ubuntu-22.04` in Administrator
-PowerShell, restart if requested and create the Ubuntu user. Then run the Ubuntu
-setup commands in README.md. There is no need to manually configure rewards,
-course geometry or training scripts before that installation.
-
+The former README incorrectly described WSL/MineRL as absent and live checks
+as unverified. It suggested a 100,000-step pilot without throughput evidence.
+We now measure resets and reject silent rollout rounding. Historical scripted
+metadata requests five attempts but only three rows exist; two outcomes remain
+unknown. See [challenges](CHALLENGES_AND_LIMITATIONS.md) for evidence and risks.

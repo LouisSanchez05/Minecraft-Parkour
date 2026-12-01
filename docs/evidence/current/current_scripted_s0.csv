@@ -1,0 +1,11 @@
+seed,policy,episode,success,fell,timed_out,termination_reason,simulator_steps,simulation_seconds,wall_seconds,furthest_checkpoint,episode_return,reset_wall_seconds,error
+0,scripted,0,True,False,False,success,57,2.85,0.9101149089999865,2,11.43,39.50439032899999,
+0,scripted,1,True,False,False,success,57,2.85,0.564388216000026,2,11.43,16.703936809999988,
+0,scripted,2,True,False,False,success,57,2.85,0.4853437509999594,2,11.43,14.052471942000011,
+0,scripted,3,True,False,False,success,57,2.85,0.6458441319999793,2,11.43,14.840944561000015,
+0,scripted,4,True,False,False,success,57,2.85,0.5239081590000296,2,11.43,14.135340998999993,
+0,scripted,5,True,False,False,success,57,2.85,0.48003702100004375,2,11.43,13.961676140999998,
+0,scripted,6,True,False,False,success,57,2.85,0.3663283590000219,2,11.43,13.809662516000003,
+0,scripted,7,True,False,False,success,57,2.85,0.43570179100004225,2,11.43,13.884270367,
+0,scripted,8,True,False,False,success,57,2.85,0.3923129110000332,2,11.43,13.806425246000003,
+0,scripted,9,True,False,False,success,57,2.85,0.39758489799999097,2,11.43,13.843765793999978,

@@ -1,0 +1,5 @@
+training episodes 40
+first10 mean return -3.856 successes 1 terminations {'success': 1, 'fall': 9, 'timeout': 0, 'backend_terminated': 0}
+last10 mean return -4.172 successes 1 terminations {'success': 1, 'fall': 9, 'timeout': 0, 'backend_terminated': 0}
+update records 4
+last update record {'time/time_elapsed': '642', 'time/iterations': '4', 'rollout/ep_rew_mean': '-3.2642499999999997', 'rollout/ep_len_mean': '101.425', 'time/total_timesteps': '4096', 'time/fps': '6', 'train/clip_range': '0.2', 'train/learning_rate': '0.0003', 'train/n_updates': '30', 'train/entropy_loss': '-1.7674955189228059', 'train/policy_gradient_loss': '-0.003915032265649643', 'train/value_loss': '3.531241176649928', 'train/explained_variance': '0.05524557828903198', 'train/clip_fraction': '0.0103515625', 'train/loss': '2.353044271469116', 'train/approx_kl': '0.006426627'}

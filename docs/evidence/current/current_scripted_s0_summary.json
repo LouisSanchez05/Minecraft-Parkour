@@ -1,0 +1,15 @@
+{
+  "attempts": 10,
+  "successes": 10,
+  "completion_rate": 1.0,
+  "falls_per_attempt": 0.0,
+  "timeouts": 0,
+  "backend_terminations": 0,
+  "backend_errors": 0,
+  "mean_success_simulation_seconds": 2.85,
+  "requested_attempts": 10,
+  "unrecorded_attempts": 0,
+  "mean_reset_wall_seconds": 16.8542884705,
+  "action_steps_per_wall_second": 109.5824224966513,
+  "steps_per_wall_second_including_resets": 3.2806803541996348
+}

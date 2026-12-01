@@ -42,6 +42,21 @@ class EpisodeTests(unittest.TestCase):
         self.assertEqual(self.episode.checkpoint, 0)
         self.assertAlmostEqual(reward, -0.01)
 
+    def test_hovering_near_finish_is_not_a_landing(self):
+        self.land(7)
+        for y in (11.04, 11.04, 11.02, 11.01, 11.005):
+            _, done, info = self.episode.advance((0.5, y, 14))
+            self.assertFalse(done)
+            self.assertFalse(info['success'])
+        self.assertFalse(self.episode.advance((0.5, 11, 14))[1])
+        self.assertTrue(self.episode.advance((0.5, 11, 14))[2]['success'])
+
+    def test_backend_exit_over_finish_does_not_claim_success(self):
+        self.land(7)
+        _, _, info = self.episode.advance((0.5, 11, 14), backend_done=True)
+        self.assertFalse(info['success'])
+        self.assertEqual(info['termination_reason'], 'backend_terminated')
+
     def test_finish_is_terminal_and_awarded_once(self):
         self.land(7)
         reward, done, info = self.land(14)

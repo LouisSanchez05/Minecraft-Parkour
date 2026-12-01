@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "code_sha256": "799b893fb96615b87718f2d4fcde301fd22aa4057988271c8f6b852ccc10a606",
+  "checks": {
+    "resets": 20,
+    "same_spawn": true,
+    "forward": true,
+    "jump": true,
+    "fall_and_reset": true,
+    "scripted_successes": 3,
+    "timeout": true
+  }
+}

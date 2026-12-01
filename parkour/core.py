@@ -107,9 +107,13 @@ class Episode:
         self.steps += 1
         reward = self.course.step_penalty
         landed = self.course.platform_at(position)
-        # Two consecutive observations at platform height establish a landing.
-        stable = abs(self.delta[1]) <= 0.02
-        if position[1] < self.course.fall_y:
+        # Both samples must be at the physical block surface, not merely near
+        # it or momentarily motionless at the apex of a jump.
+        stable = (abs(position[1] - self.course.feet_y) <= 0.001
+                  and abs(old[1] - self.course.feet_y) <= 0.001)
+        if backend_done and self.steps < self.course.max_steps:
+            self.reason = "backend_terminated"
+        elif position[1] < self.course.fall_y:
             self.reason = "fall"
             reward += self.course.fall_penalty
         elif stable and landed == self.checkpoint + 1:

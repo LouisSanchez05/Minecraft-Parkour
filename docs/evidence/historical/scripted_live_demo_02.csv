@@ -1,0 +1,4 @@
+seed,policy,episode,success,fell,timed_out,termination_reason,simulator_steps,simulation_seconds,wall_seconds,furthest_checkpoint,episode_return
+0,scripted,0,True,False,False,success,57,2.85,0.718177452999953,2,11.43
+0,scripted,1,True,False,False,success,57,2.85,0.5183375569977215,2,11.43
+0,scripted,2,True,False,False,success,57,2.85,0.4374732110009063,2,11.43

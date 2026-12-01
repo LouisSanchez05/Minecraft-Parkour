@@ -1,0 +1,12 @@
+{
+  "attempts": 3,
+  "successes": 3,
+  "completion_rate": 1.0,
+  "falls_per_attempt": 0.0,
+  "timeouts": 0,
+  "backend_terminations": 0,
+  "backend_errors": 0,
+  "mean_success_simulation_seconds": 2.85,
+  "requested_attempts": 5,
+  "unrecorded_attempts": 2
+}

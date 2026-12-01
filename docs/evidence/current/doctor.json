@@ -1,0 +1,43 @@
+{
+  "ready": true,
+  "checks": {
+    "java": {
+      "path": "/usr/lib/jvm/java-8-openjdk-amd64/bin/java",
+      "version": "openjdk version \"1.8.0_512\"\nOpenJDK Runtime Environment (build 1.8.0_512-8u512-b09~us1-0ubuntu1~22.04.1-b09)\nOpenJDK 64-Bit Server VM (build 25.512-b09, mixed mode)",
+      "ok": true
+    },
+    "javac": {
+      "path": "/usr/lib/jvm/java-8-openjdk-amd64/bin/javac",
+      "version": "javac 1.8.0_512",
+      "ok": true
+    },
+    "minerl": {
+      "version": "0.4.4",
+      "expected": "0.4.4",
+      "ok": true
+    },
+    "gym": {
+      "version": "0.19.0",
+      "expected": "0.19.0",
+      "ok": true
+    },
+    "numpy": {
+      "version": "1.23.5",
+      "expected": "1.23.5",
+      "ok": true
+    },
+    "python": {
+      "version": "3.8.20",
+      "ok": true
+    },
+    "platform": {
+      "name": "Linux",
+      "ok": true
+    },
+    "xvfb-run": {
+      "path": "/usr/bin/xvfb-run",
+      "ok": true
+    }
+  },
+  "note": "Version checks only; run smoke to verify Minecraft actually works."
+}
