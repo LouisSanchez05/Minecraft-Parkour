@@ -1,0 +1,4 @@
+seed,policy,episode,success,fell,timed_out,termination_reason,simulator_steps,simulation_seconds,wall_seconds,furthest_checkpoint,episode_return,reset_wall_seconds,error
+0,ppo,0,False,True,False,fall,95,4.75,2.344504741000037,0,-5.95,48.32511374800015,
+0,ppo,1,False,True,False,fall,95,4.75,1.5876185869999517,0,-5.95,16.17573931800007,
+0,ppo,2,False,True,False,fall,95,4.75,1.861379005000117,0,-5.95,15.939754310999888,

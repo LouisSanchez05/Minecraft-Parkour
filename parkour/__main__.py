@@ -284,6 +284,7 @@ def main():
     training.add_argument("--seed", type=int, default=0)
     training.add_argument("--steps", type=positive_int, default=4096)
     training.add_argument("--config", default='configs/ppo.json')
+    training.add_argument('--resume', help='Continue from a saved PPO zip checkpoint')
     training.add_argument("--output", required=True)
     summary = commands.add_parser("summarize")
     summary.add_argument("csv")

@@ -71,13 +71,27 @@ def run(args):
                             info_keywords=('success', 'fell', 'timed_out', 'termination_reason'))
         kwargs = {key: value for key, value in config.items()
                   if key not in ('net_arch', 'torch_threads', 'checkpoint_every')}
-        model = PPO('MlpPolicy', monitored, seed=args.seed, device='cpu', verbose=1,
-                    policy_kwargs={'net_arch': [dict(pi=config['net_arch'], vf=config['net_arch'])],
-                                   'activation_fn': torch.nn.Tanh,
-                                   'optimizer_kwargs': {'eps': 1e-5}}, **kwargs)
+        if args.resume:
+            import hashlib
+            source = Path(args.resume)
+            (destination / 'resume.json').write_text(json.dumps({
+                'source': str(source), 'sha256': hashlib.sha256(source.read_bytes()).hexdigest()
+            }, indent=2), encoding='utf-8')
+            model = PPO.load(str(source), env=monitored, device='cpu')
+            # The saved observation belongs to the old Minecraft process.
+            # Force SB3 to reset the newly created environment before stepping.
+            model._last_obs = None
+            if model.n_steps != config['n_steps'] or model.batch_size != config['batch_size']:
+                raise ValueError('Checkpoint rollout or batch size differs from config')
+        else:
+            model = PPO('MlpPolicy', monitored, seed=args.seed, device='cpu', verbose=1,
+                        policy_kwargs={'net_arch': [dict(pi=config['net_arch'], vf=config['net_arch'])],
+                                       'activation_fn': torch.nn.Tanh,
+                                       'optimizer_kwargs': {'eps': 1e-5}}, **kwargs)
         model.set_logger(configure(str(destination), ['stdout', 'csv']))
         (destination / 'architecture.txt').write_text(str(model.policy), encoding='utf-8')
-        model.learn(total_timesteps=args.steps, callback=EvidenceCallback())
+        model.learn(total_timesteps=args.steps, callback=EvidenceCallback(),
+                    reset_num_timesteps=not bool(args.resume))
         model.save(str(destination / 'model'))
         status['status'] = 'complete'
     except BaseException as error:

@@ -1,0 +1,11 @@
+# PPO continuation development experiment
+
+Live acceptance fingerprint `46e6c2052cd0c62844523f4b50d72dc2935829f7df94145e8071fa8b4a611a38`. Seed 0. Starting model was the 7,168-action saved model. Continued 16,384 actions to 23,552 total in 2,710.06 seconds (45.2 minutes). `status.json` uses cumulative `actual_steps`, not the number added in this run. Model is locally at `outputs/ppo_resume_16384_s0/model.zip`, SHA-256 `a1322aaaca948f8ec6c50de9d5f79eee8a4ea4b5d00aadd66eb3cbc161efd4da`. Zip files are not in Git; copy them from the original machine.
+
+176 completed sampled training episodes comprised 66 successes and 110 falls; a partial episode is excluded. First 30: 10 successes, 20 falls, mean return -0.240. Last 30: 11 successes, 19 falls, mean return 0.568. These are episodes from a changing stochastic policy, with repeated seeds across resumed runs, not independent final evaluation. The apparent change is not conclusive evidence of improvement.
+
+Greedy development checks: checkpoint 9,216: 0/3, three timeouts; 12,288: 0/3, three timeouts; 15,360: 0/3, three falls; 18,432: 0/3, three timeouts. The final model after the final policy update: 0/10, ten timeouts, zero falls or backend failures. Mean successful completion time is null. These are development checks, not the prescribed final experiment. Interval checkpoints are saved before the policy update following that rollout.
+
+The 7,168-action diagnostic showed greedy release on all 600 steps at spawn, whereas five sampled attempts produced one success and four falls. See `../diagnostic_7168/`. No reward or landing criteria were changed. Fixed spawn/course and small samples do not establish generalization.
+
+The resume workflow was verified end-to-end here and 28 unit tests pass; this does not establish exact reproducibility. SB3 restores weights and optimizer state but a resumed process resets environment state and random streams, so it is a continuation, not a bit-for-bit uninterrupted run. The config validation currently compares only rollout and batch size against the checkpoint; do not change the rest of the config when resuming. Training status and displayed FPS count historical model timesteps, not just this continuation.

@@ -1,0 +1,91 @@
+{
+  "code_sha256": "46e6c2052cd0c62844523f4b50d72dc2935829f7df94145e8071fa8b4a611a38",
+  "seed": 0,
+  "attempts": [
+    {
+      "mode": "deterministic",
+      "attempt": 0,
+      "reason": "timeout",
+      "steps": 600,
+      "checkpoint": 0,
+      "action_counts": {
+        "0": 600
+      }
+    },
+    {
+      "mode": "sampled",
+      "attempt": 0,
+      "reason": "fall",
+      "steps": 46,
+      "checkpoint": 0,
+      "action_counts": {
+        "4": 8,
+        "2": 11,
+        "0": 13,
+        "5": 7,
+        "1": 5,
+        "3": 2
+      }
+    },
+    {
+      "mode": "sampled",
+      "attempt": 1,
+      "reason": "success",
+      "steps": 110,
+      "checkpoint": 2,
+      "action_counts": {
+        "0": 31,
+        "3": 9,
+        "5": 22,
+        "4": 17,
+        "1": 14,
+        "2": 17
+      }
+    },
+    {
+      "mode": "sampled",
+      "attempt": 2,
+      "reason": "fall",
+      "steps": 85,
+      "checkpoint": 0,
+      "action_counts": {
+        "4": 11,
+        "3": 10,
+        "2": 21,
+        "5": 11,
+        "0": 24,
+        "1": 8
+      }
+    },
+    {
+      "mode": "sampled",
+      "attempt": 3,
+      "reason": "fall",
+      "steps": 136,
+      "checkpoint": 1,
+      "action_counts": {
+        "0": 33,
+        "4": 23,
+        "5": 23,
+        "2": 25,
+        "3": 14,
+        "1": 18
+      }
+    },
+    {
+      "mode": "sampled",
+      "attempt": 4,
+      "reason": "fall",
+      "steps": 63,
+      "checkpoint": 0,
+      "action_counts": {
+        "5": 13,
+        "1": 9,
+        "3": 7,
+        "2": 13,
+        "4": 9,
+        "0": 12
+      }
+    }
+  ]
+}
