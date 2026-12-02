@@ -92,7 +92,7 @@ def smoke():
         if env: env.close()
 
 
-def train(mode):
+def train(mode, seed=0, output=None):
     require_one_gap()
     from stable_baselines3 import PPO
     from stable_baselines3.common.monitor import Monitor
@@ -102,8 +102,8 @@ def train(mode):
     from parkour.training import load_config
     import torch
     cfg=load_config('configs/ppo.json'); torch.set_num_threads(cfg['torch_threads'])
-    out=Path('outputs/curriculum_'+mode+'_s0'); out.mkdir(parents=True,exist_ok=False)
-    plan = dict(mode=mode,seed=0,config=cfg,original_code_sha256=fingerprint(),
+    out=Path(output or ('outputs/curriculum_'+mode+'_s'+str(seed))); out.mkdir(parents=True,exist_ok=False)
+    plan = dict(mode=mode,seed=seed,config=cfg,original_code_sha256=fingerprint(),
                 experiment_sha256=experiment_fingerprint(),one_gap=asdict(ONE_GAP),
                 original_course=asdict(Course()),total_actions=8192,
                 stages=[['one_gap',4096],['original',4096]] if mode=='curriculum' else [['original',8192]],
@@ -115,11 +115,11 @@ def train(mode):
         for name,steps in plan['stages']:
             status['stage']=name
             (out/'status.json').write_text(json.dumps(status,indent=2))
-            env=ParkourEnv(course=ONE_GAP if name=='one_gap' else Course()); env.seed(0)
+            env=ParkourEnv(course=ONE_GAP if name=='one_gap' else Course()); env.seed(seed)
             monitored=Monitor(env,str(out/('episodes_'+name)),info_keywords=('success','fell','timed_out','termination_reason'))
             if model is None:
                 kwargs={k:v for k,v in cfg.items() if k not in ('net_arch','torch_threads','checkpoint_every')}
-                model=PPO('MlpPolicy',monitored,seed=0,device='cpu',verbose=1,
+                model=PPO('MlpPolicy',monitored,seed=seed,device='cpu',verbose=1,
                           policy_kwargs={'net_arch':[dict(pi=cfg['net_arch'],vf=cfg['net_arch'])],
                                          'activation_fn':torch.nn.Tanh,'optimizer_kwargs':{'eps':1e-5}},**kwargs)
                 model.set_logger(configure(str(out), ['stdout','csv']))
@@ -147,5 +147,7 @@ def train(mode):
 if __name__ == '__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('command',choices=('smoke','curriculum','control'))
+    parser.add_argument('--seed', type=int, default=0)
+    parser.add_argument('--output')
     args=parser.parse_args()
-    smoke() if args.command=='smoke' else train(args.command)
+    smoke() if args.command=='smoke' else train(args.command, args.seed, args.output)
