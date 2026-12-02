@@ -1,5 +1,16 @@
 # Status — November 30, 2026
 
+## Update — seed-1 curriculum comparison
+
+The one-gap curriculum passed its separate live acceptance. For training seed 0,
+sampled original-course evaluation produced 11/30 curriculum completions and
+6/30 control completions. For training seed 1, it produced 6/20 and 8/20,
+respectively. The ordering reversed; small development samples and differing
+evaluation seeds do not establish an advantage. Seed 2 and the planned final
+100-attempt evaluations have not run. See the full [seed 0](evidence/curriculum_pilot/NOTES.md)
+and [seed 1](evidence/curriculum_seed1/NOTES.md) records. Models are stored locally
+and excluded from Git.
+
 The November 11 status was stale. Ubuntu and the recovered MineRL runtime are
 installed. Historical acceptance/baselines from November 12 are preserved under
 `evidence/historical`, without changing fingerprints or denominators.

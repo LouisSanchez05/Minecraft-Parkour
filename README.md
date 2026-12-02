@@ -5,6 +5,15 @@ Louis handles coding/setup; Joshua and Lawson lead the paper and presentation.
 See [status](docs/SETUP_STATUS.md), [model explanation](docs/MODEL_EXPLANATION.md),
 [experiments](docs/EXPERIMENTS.md), and [challenges](docs/CHALLENGES_AND_LIMITATIONS.md).
 
+The latest development comparison trains on one gap before the original course.
+On the original course with sampled actions, training seed 0 scored 11/30 for
+the curriculum and 6/30 for the control; seed 1 scored 6/20 and 8/20,
+respectively. These are small development evaluations, and the ordering reversed
+between seeds. They do not establish which approach is better or demonstrate
+generalization. See [seed 0 results](docs/evidence/curriculum_pilot/NOTES.md)
+and [seed 1 results](docs/evidence/curriculum_seed1/NOTES.md). The planned seed 2
+and final 100-attempt evaluations remain outstanding.
+
 ## Runtime and live verification
 
 Use Ubuntu 22.04 WSL, Conda environment `minecraft-parkour`: Python 3.8.20,
