@@ -1,0 +1,36 @@
+{
+  "passed": false,
+  "experiment_sha256": "b69988b8666609c8a7e06f9e7e4c2124b9dec15d6a017ec1c94d4f4255388475",
+  "original_code_sha256": "46e6c2052cd0c62844523f4b50d72dc2935829f7df94145e8071fa8b4a611a38",
+  "course": {
+    "platforms": [
+      {
+        "z_min": 0,
+        "z_max": 4,
+        "block": "stone"
+      },
+      {
+        "z_min": 6,
+        "z_max": 10,
+        "block": "gold_block"
+      }
+    ],
+    "block_y": 10,
+    "x_min": -1,
+    "x_max": 1,
+    "spawn": [
+      0.5,
+      11.0,
+      1.5
+    ],
+    "fall_y": 9.0,
+    "max_steps": 600,
+    "landing_tolerance": 0.06,
+    "step_penalty": -0.01,
+    "checkpoint_reward": 1.0,
+    "success_reward": 10.0,
+    "fall_penalty": -5.0
+  },
+  "checks": {},
+  "created_utc": "2026-12-02T19:50:52.645977+00:00"
+}
