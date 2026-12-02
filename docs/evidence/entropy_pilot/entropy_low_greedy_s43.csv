@@ -1,0 +1,11 @@
+seed,policy,episode,success,fell,timed_out,termination_reason,simulator_steps,simulation_seconds,wall_seconds,furthest_checkpoint,episode_return,reset_wall_seconds,error
+43,ppo,0,False,True,False,fall,99,4.95,2.723291759999938,0,-5.99,59.0824444079999,
+43,ppo,1,False,True,False,fall,99,4.95,2.2619468519999373,0,-5.99,16.075366653000174,
+43,ppo,2,False,True,False,fall,99,4.95,1.346968631999971,0,-5.99,14.616419781000104,
+43,ppo,3,False,True,False,fall,99,4.95,1.3660595999999714,0,-5.99,15.610357809999869,
+43,ppo,4,False,True,False,fall,99,4.95,0.9829646760001651,0,-5.99,15.121120218999977,
+43,ppo,5,False,True,False,fall,99,4.95,0.7668639390001317,0,-5.99,14.960870524000029,
+43,ppo,6,False,True,False,fall,99,4.95,0.9311001509997823,0,-5.99,13.988551686999926,
+43,ppo,7,False,True,False,fall,99,4.95,0.7781387909999467,0,-5.99,14.930291290000014,
+43,ppo,8,False,True,False,fall,99,4.95,0.7617927979999877,0,-5.99,13.817058172000088,
+43,ppo,9,False,True,False,fall,99,4.95,0.8511909189999187,0,-5.99,14.028830600999981,

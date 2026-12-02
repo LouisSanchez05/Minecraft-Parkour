@@ -1,0 +1,17 @@
+{
+  "reason": "timeout",
+  "steps": 600,
+  "position": [
+    1.2380393352408066,
+    11.0,
+    2.8996879284009034
+  ],
+  "action_counts": {
+    "4": 2,
+    "2": 5,
+    "0": 593
+  },
+  "model_sha256": "a1322aaaca948f8ec6c50de9d5f79eee8a4ea4b5d00aadd66eb3cbc161efd4da",
+  "code_sha256": "46e6c2052cd0c62844523f4b50d72dc2935829f7df94145e8071fa8b4a611a38",
+  "seed": 42
+}
