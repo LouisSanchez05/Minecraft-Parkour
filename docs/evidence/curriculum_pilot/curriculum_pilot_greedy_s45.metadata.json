@@ -1,0 +1,70 @@
+{
+  "created_utc": "2026-12-02T20:44:55.317318+00:00",
+  "command": {
+    "command": "evaluate",
+    "policy": "ppo",
+    "model": "outputs/curriculum_curriculum_s0/model.zip",
+    "episodes": 5,
+    "seed": 45,
+    "output": "outputs/curriculum_pilot_greedy_s45.csv",
+    "action_selection": "greedy"
+  },
+  "course": {
+    "platforms": [
+      {
+        "z_min": 0,
+        "z_max": 4,
+        "block": "stone"
+      },
+      {
+        "z_min": 6,
+        "z_max": 10,
+        "block": "stone"
+      },
+      {
+        "z_min": 12,
+        "z_max": 16,
+        "block": "gold_block"
+      }
+    ],
+    "block_y": 10,
+    "x_min": -1,
+    "x_max": 1,
+    "spawn": [
+      0.5,
+      11.0,
+      1.5
+    ],
+    "fall_y": 9.0,
+    "max_steps": 600,
+    "landing_tolerance": 0.06,
+    "step_penalty": -0.01,
+    "checkpoint_reward": 1.0,
+    "success_reward": 10.0,
+    "fall_penalty": -5.0
+  },
+  "code_sha256": "46e6c2052cd0c62844523f4b50d72dc2935829f7df94145e8071fa8b4a611a38",
+  "python": "3.8.20",
+  "packages": {
+    "minerl": "0.4.4",
+    "gym": "0.19.0",
+    "numpy": "1.23.5",
+    "torch": "1.13.1+cpu",
+    "stable-baselines3": "1.2.0"
+  },
+  "model_sha256": "730713d4f3a67833013d7f0e265e66cd61af4a6a94e746dbbcd852a481c5db0e",
+  "acceptance": {
+    "passed": true,
+    "code_sha256": "46e6c2052cd0c62844523f4b50d72dc2935829f7df94145e8071fa8b4a611a38",
+    "checks": {
+      "resets": 20,
+      "same_spawn": true,
+      "forward": true,
+      "jump": true,
+      "fall_and_reset": true,
+      "scripted_successes": 3,
+      "timeout": true
+    },
+    "created_utc": "2026-12-02T05:49:10.132059+00:00"
+  }
+}

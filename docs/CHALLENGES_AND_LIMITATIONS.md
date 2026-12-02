@@ -183,6 +183,8 @@ the failed evaluation directly and avoid treating return increases as success.
 
 ## Scope limits and potential risks
 
+The one-gap curriculum pilot is documented in [curriculum evidence](evidence/curriculum_pilot/NOTES.md). Live acceptance passed, but a single training-seed comparison with 30 sampled attempts per model is insufficient to establish that curriculum training improves general performance. Both greedy evaluations failed 0/5. The one-gap and two-gap stages have different terminal rewards, and the original-course exposure differs between curriculum and control.
+
 The proposal mentions camera rotation, different movement accelerations, slime,
 lava and possible larger courses. The implemented task uses fixed yaw, six
 discrete controls, two one-block gaps and ordinary blocks. Those richer examples

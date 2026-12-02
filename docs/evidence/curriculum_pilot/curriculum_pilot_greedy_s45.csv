@@ -1,0 +1,6 @@
+seed,policy,episode,success,fell,timed_out,termination_reason,simulator_steps,simulation_seconds,wall_seconds,furthest_checkpoint,episode_return,reset_wall_seconds,error
+45,ppo,0,False,True,False,fall,99,4.95,1.843623837999985,0,-5.99,56.59963895099963,
+45,ppo,1,False,True,False,fall,99,4.95,2.0632830310000827,0,-5.99,17.74981951200016,
+45,ppo,2,False,True,False,fall,99,4.95,0.9575607709998621,0,-5.99,13.79030131899981,
+45,ppo,3,False,True,False,fall,99,4.95,0.9853557829997044,0,-5.99,15.305168834000142,
+45,ppo,4,False,True,False,fall,99,4.95,0.8790877700002966,0,-5.99,15.367016996000075,
