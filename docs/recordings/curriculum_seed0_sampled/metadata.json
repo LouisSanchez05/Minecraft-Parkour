@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-12-02T21:55:40.303205+00:00",
+  "seed": 48,
+  "requested_attempts": 10,
+  "action_selection": "sampled",
+  "training_seed": 0,
+  "model": "outputs/curriculum_curriculum_s0/model.zip",
+  "model_sha256": "730713d4f3a67833013d7f0e265e66cd61af4a6a94e746dbbcd852a481c5db0e",
+  "source_sha256": "46e6c2052cd0c62844523f4b50d72dc2935829f7df94145e8071fa8b4a611a38",
+  "acceptance": {
+    "passed": true,
+    "code_sha256": "46e6c2052cd0c62844523f4b50d72dc2935829f7df94145e8071fa8b4a611a38",
+    "checks": {
+      "resets": 20,
+      "same_spawn": true,
+      "forward": true,
+      "jump": true,
+      "fall_and_reset": true,
+      "scripted_successes": 3,
+      "timeout": true
+    },
+    "created_utc": "2026-12-02T05:49:10.132059+00:00"
+  },
+  "frame_source": "MineRL 64x64 POV enlarged with nearest-neighbor interpolation",
+  "video_fps": 20,
+  "note": "Reset wall time omitted; one simulator step per frame; captions add pauses."
+}

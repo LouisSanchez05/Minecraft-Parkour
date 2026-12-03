@@ -1,0 +1,11 @@
+attempt,success,fell,timed_out,termination_reason,simulator_steps,simulation_seconds,furthest_checkpoint,episode_return,reset_wall_seconds,error
+1,False,True,False,fall,90,4.5,1,-4.9,44.269256044,
+2,False,True,False,fall,100,5.0,0,-6.0,15.261019911000005,
+3,False,True,False,fall,56,2.8,0,-5.5600000000000005,15.158291106000007,
+4,True,False,False,success,149,7.45,2,10.51,14.064763865000003,
+5,False,True,False,fall,87,4.35,1,-4.87,14.8451405,
+6,False,True,False,fall,41,2.05,0,-5.41,14.938359891000005,
+7,False,True,False,fall,45,2.25,0,-5.45,14.62622071200002,
+8,False,True,False,fall,47,2.35,0,-5.47,14.078265767000005,
+9,False,True,False,fall,87,4.35,1,-4.87,13.983721833000004,
+10,True,False,False,success,91,4.55,2,11.09,14.898133125000015,

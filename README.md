@@ -14,6 +14,9 @@ generalization. See [seed 0 results](docs/evidence/curriculum_pilot/NOTES.md)
 and [seed 1 results](docs/evidence/curriculum_seed1/NOTES.md). The planned seed 2
 and final 100-attempt evaluations remain outstanding.
 
+Watch [ten recorded sampled attempts](docs/recordings/curriculum_seed0_sampled/README.md)
+on the original course, with successes and failures retained.
+
 ## Runtime and live verification
 
 Use Ubuntu 22.04 WSL, Conda environment `minecraft-parkour`: Python 3.8.20,
